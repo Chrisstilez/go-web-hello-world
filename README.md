@@ -1,4 +1,4 @@
-# E// SRE Hands-On Project
+# E// SRE Hands-On Project MOP
 
 **Environment:** macOS (Apple Silicon) · OrbStack VM · Ubuntu 22.04.5 LTS (arm64) · 8 vCPUs / 8GB RAM
 
