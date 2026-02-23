@@ -1,10 +1,10 @@
-# SRE Hands-On Project
+# E// SRE Hands-On Project
 
-**Environment:** macOS (Apple Silicon) · OrbStack VM · Ubuntu 22.04.5 LTS (arm64) · 4 vCPUs / 8GB RAM
+**Environment:** macOS (Apple Silicon) · OrbStack VM · Ubuntu 22.04.5 LTS (arm64) · 8 vCPUs / 8GB RAM
 
 ---
 
-## Task 0 — Environment Setup
+## Task 0 : Environment Setup
 
 Installed OrbStack as the hypervisor (VirtualBox doesn't support Apple Silicon properly):
 
@@ -31,11 +31,11 @@ SSH from host machine:
 ssh chris@ers-lab.orb.local
 ```
 
-**Guest machine IP:** `192.168.139.157` (found via `ip addr show` on eth0). Since OrbStack uses NAT networking, the VM sits on a private virtual network. The host can reach it through OrbStack's routing, but other devices on the local network cannot see it directly. With bridge networking, the VM would get an IP from the physical network and be reachable by any device — no port forwarding needed.
+**Guest machine IP:** `192.168.139.157` (found via `ip addr show` on eth0). Since OrbStack uses NAT networking, the VM sits on a private virtual network. The host can reach it through OrbStack's routing, but other devices on the local network cannot see it directly. With bridge networking, the VM would get an IP from the physical network and be reachable by any device, no port forwarding needed.
 
 ---
 
-## Task 1 — Upgrade Operating System
+## Task 1 : Upgrade Operating System
 
 Upgraded all system packages:
 
@@ -43,7 +43,7 @@ Upgraded all system packages:
 sudo apt update && sudo apt upgrade -y
 ```
 
-Checked kernel version (`uname -r`): `6.17.8-orbstack-00308-g8f9c941121b1` — this is OrbStack's custom kernel.
+Checked kernel version (`uname -r`): `6.17.8-orbstack-00308-g8f9c941121b1` —> this is OrbStack's custom kernel.
 
 Installed the HWE kernel for 22.04 (version 6.8, backported from 24.04):
 
@@ -56,7 +56,7 @@ Output confirms `linux-image-6.8.0-100-generic` installed. OrbStack still boots 
 
 ---
 
-## Task 2 — Install Docker Engine
+## Task 2 : Install Docker Engine
 
 Installed from Docker's official repository (not the Ubuntu `docker.io` package):
 
@@ -88,7 +88,7 @@ Docker Engine v29.2.1 (Community), containerd v2.2.1, runc v1.3.4.
 
 ---
 
-## Task 3 — Install Gogs
+## Task 3 : Install Gogs
 
 Ran Gogs from Docker with a named volume for persistence:
 
@@ -98,7 +98,7 @@ docker run -d --name=gogs -p 3100:3000 -p 10022:22 -v gogs-data:/data gogs/gogs
 
 Verified with `docker ps` (status: healthy) and `curl -I http://localhost:3100` (302 redirect to /install).
 
-Accessed from host browser at `http://ers-lab.orb.local:3100` — OrbStack handles routing from host to VM automatically, no extra port forwarding needed.
+Accessed from host browser at `http://ers-lab.orb.local:3100` —> OrbStack handles routing from host to VM automatically, no extra port forwarding needed.
 
 First-time configuration:
 
@@ -111,7 +111,7 @@ First-time configuration:
 
 ---
 
-## Task 4 — Create Demo Repository
+## Task 4 : Create Demo Repository
 
 Created organization `demo` and repository `go-web-hello-world` through the Gogs web UI, initialised with a README.
 
@@ -128,7 +128,7 @@ git config user.email "root@ers-lab.local"
 
 ---
 
-## Task 5 — Install Kubernetes (Kind)
+## Task 5 : Install Kubernetes (Kind)
 
 Installed Kind and kubectl:
 
@@ -165,7 +165,7 @@ git add kubeconfig && git commit -m "Add kubeconfig" && git push origin master
 
 ---
 
-## Task 6 — Go Web Application
+## Task 6 : Go Web Application
 
 Installed Go 1.24.0:
 
@@ -208,7 +208,7 @@ Committed and pushed to Gogs.
 
 ---
 
-## Task 7 — Containerise the App
+## Task 7 : Containerise the App
 
 Created a multi-stage Dockerfile to keep the image small:
 
@@ -239,7 +239,7 @@ Image size: **7.42MB** (under the 10MB target). Using `scratch` as the base and 
 
 ---
 
-## Task 8 — Deploy in Kubernetes
+## Task 8 : Deploy in Kubernetes
 
 Loaded the image into Kind (since Kind can't access local Docker images directly):
 
@@ -297,7 +297,7 @@ curl http://172.18.0.2:31080
 
 ---
 
-## Task 9 — Kubernetes Dashboard
+## Task 9 : Kubernetes Dashboard
 
 Installed dashboard v2.7.0:
 
@@ -354,7 +354,7 @@ Token is used to log in via the dashboard UI.
 
 ---
 
-## Task 10 — Build and Push Gogs Image
+## Task 10 : Build and Push Gogs Image
 
 Copied all data from the running Gogs container — this includes the config (`gogs/conf/app.ini`), all git repositories, and SSH host keys:
 
