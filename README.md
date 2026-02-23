@@ -235,7 +235,7 @@ curl http://localhost:8082
 # Go Web Hello World!
 ```
 
-Image size: **7.42MB** (under the 10MB target). Using `scratch` as the base and stripping debug symbols with `-ldflags="-s -w"` keeps it minimal — just the statically compiled binary, nothing else.
+Image size: **7.42MB** (under the 10MB target). Using `scratch` as the base and stripping debug symbols with `-ldflags="-s -w"` keeps it minimal —> just the statically compiled binary, nothing else.
 
 ---
 
